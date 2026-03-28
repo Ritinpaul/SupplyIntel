@@ -1,0 +1,82 @@
+# ──────────────────────────────
+# Environment / Secrets
+# ──────────────────────────────
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# ──────────────────────────────
+# Python
+# ──────────────────────────────
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg
+
+# ──────────────────────────────
+# Node / Next.js
+# ──────────────────────────────
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.tsbuildinfo
+
+# ──────────────────────────────
+# MongoDB / Database
+# ──────────────────────────────
+*.db
+*.sqlite
+
+# ──────────────────────────────
+# OS
+# ──────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ──────────────────────────────
+# Editor / IDE
+# ──────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ──────────────────────────────
+# Logs
+# ──────────────────────────────
+*.log
+logs/
+
+# ──────────────────────────────
+# AI Agent / Internal docs (not for repo)
+# ──────────────────────────────
+frontend/CLAUDE.md
+frontend/AGENTS.md
+implementation.md
+TASKS.md
+TEST.md
+test_crawl.py
+test_phase2.py
+test_tinyfish_api.py
+scripts/verify_phase2.sh
+
+# ──────────────────────────────
+# Misc
+# ──────────────────────────────
+*.zip
+*.tar.gz
