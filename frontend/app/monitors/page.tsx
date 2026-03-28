@@ -13,12 +13,12 @@ import { Plus, Globe, Clock, BarChart2, AlertTriangle } from "lucide-react"
 import { toast } from "sonner"
 
 const categoryColors: Record<string, string> = {
-  semiconductors: "text-[#818CF8]",
+  semiconductors: "text-[#60A5FA]",
   distribution: "text-[#34D399]",
   raw_materials: "text-[#F59E0B]",
   passive_components: "text-[#60A5FA]",
   regulatory: "text-[#F43F5E]",
-  news: "text-[#A78BFA]",
+  news: "text-[#93C5FD]",
   general: "text-text-tertiary",
 }
 

@@ -42,8 +42,8 @@ export function PriceTrendChart({ data = defaultData }: { data?: any[] }) {
               <stop offset="70%" stopColor="#F43F5E" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="colorComp" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8B5CF6" stopOpacity={0.25} />
-              <stop offset="100%" stopColor="#8B5CF6" stopOpacity={0} />
+              <stop offset="0%" stopColor="#E8860C" stopOpacity={0.25} />
+              <stop offset="100%" stopColor="#E8860C" stopOpacity={0} />
             </linearGradient>
           </defs>
 
@@ -87,7 +87,7 @@ export function PriceTrendChart({ data = defaultData }: { data?: any[] }) {
           <Area 
             type="monotone" 
             dataKey="competitor" 
-            stroke="#8B5CF6" 
+            stroke="#E8860C" 
             fill="url(#colorComp)" 
             strokeWidth={3}
             filter="url(#glowComp)"

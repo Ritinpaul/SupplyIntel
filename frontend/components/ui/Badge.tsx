@@ -11,7 +11,7 @@ function Badge({ className, variant = "default", ...props }: BadgeProps) {
       className={cn(
         "inline-flex items-center rounded-[8px] border px-2.5 py-1 text-[11px] font-semibold tracking-wider uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
         {
-          "border-primary/20 bg-primary/10 text-primary shadow-[0_0_10px_rgba(139,92,246,0.2)]": variant === "default",
+          "bg-[#E8860C]/10 text-[#FBBF24] ring-1 ring-[#E8860C]/20 ring-inset shadow-[0_0_12px_rgba(232,134,12,0.15)]": variant === "default",
           "border-warning/20 bg-warning/10 text-warning": variant === "warning",
           "border-danger/20 bg-danger/10 text-danger shadow-[0_0_10px_rgba(244,63,94,0.2)]": variant === "danger",
           "border-success/20 bg-success/10 text-[#6EE7B7] shadow-[0_0_10px_rgba(16,185,129,0.2)]": variant === "success",

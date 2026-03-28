@@ -8,7 +8,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
       className={cn(
         "relative overflow-hidden rounded-[20px] backdrop-blur-[12px]",
         // 1. Base Glass background (subtle gradient for volume)
-        "bg-gradient-to-br from-white/[0.04] to-transparent",
+        "bg-gradient-to-br from-white/[0.05] to-[rgba(232,134,12,0.02)]",
         // 2. Outer glow / soft shadows 
         "shadow-[-4px_4px_16px_rgba(0,0,0,0.4),_0_24px_48px_rgba(0,0,0,0.6)]",
         // 3. Subtle borders & Realistic inset top-lighting

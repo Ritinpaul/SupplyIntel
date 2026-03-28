@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./Providers";
 import { ConditionalLayout } from "@/components/layout/ConditionalLayout";
 import { Toaster } from "sonner";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 
 export const metadata: Metadata = {
   title: "SupplyIntel — AI-Powered Supply Chain Risk Intelligence",
@@ -19,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased dark`}>
+    <html lang="en" className={`${inter.variable} ${manrope.variable} antialiased dark`}>
       <body className={inter.className}>
         <Providers>
           <ConditionalLayout>

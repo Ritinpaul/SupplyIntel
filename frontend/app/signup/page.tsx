@@ -39,18 +39,18 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#06060A] flex relative overflow-hidden">
+    <div className="min-h-screen bg-[#0D0907] flex relative overflow-hidden">
       {/* Ambient background */}
       <div className="fixed inset-0 pointer-events-none -z-10">
-        <div style={{ position: "absolute", top: "-10%", left: "30%", width: "600px", height: "600px", background: "radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%)", borderRadius: "50%" }} />
+        <div style={{ position: "absolute", top: "-10%", left: "30%", width: "600px", height: "600px", background: "radial-gradient(circle, rgba(232,134,12,0.1) 0%, transparent 70%)", borderRadius: "50%" }} />
         <div style={{ position: "absolute", bottom: "-10%", right: "5%", width: "400px", height: "400px", background: "radial-gradient(circle, rgba(16,185,129,0.07) 0%, transparent 70%)", borderRadius: "50%" }} />
       </div>
 
       {/* Left panel — value prop */}
       <div className="hidden lg:flex flex-col justify-between w-[45%] p-12 border-r border-white/[0.05]"
-        style={{ background: "linear-gradient(135deg, rgba(139,92,246,0.06) 0%, transparent 60%)" }}>
+        style={{ background: "linear-gradient(135deg, rgba(232,134,12,0.06) 0%, transparent 60%)" }}>
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-[10px] bg-gradient-to-br from-[#8B5CF6] to-[#4C1D95] flex items-center justify-center text-white font-black shadow-[0_0_20px_rgba(139,92,246,0.4)]">
+          <div className="w-9 h-9 rounded-[10px] bg-gradient-to-br from-[#E8860C] to-[#B45309] flex items-center justify-center text-white font-black shadow-[0_0_20px_rgba(232,134,12,0.4)]">
             S
           </div>
           <span className="font-bold text-[17px] tracking-tight text-white">SupplyIntel</span>
@@ -59,7 +59,7 @@ export default function SignupPage() {
         <div>
           <h2 className="text-4xl font-black tracking-tight leading-tight mb-6">
             Your supply chain<br />
-            <span style={{ background: "linear-gradient(135deg, #8B5CF6, #10B981)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+            <span style={{ background: "linear-gradient(135deg, #E8860C, #FBBF24)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
               never sleeps.
             </span>
             <br />Neither do we.
@@ -90,7 +90,7 @@ export default function SignupPage() {
 
         <div className="w-full max-w-sm">
           <div className="text-center mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#4C1D95] flex items-center justify-center text-white font-black text-xl shadow-[0_0_30px_rgba(139,92,246,0.5)] mx-auto mb-4 lg:hidden">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E8860C] to-[#B45309] flex items-center justify-center text-white font-black text-xl shadow-[0_0_30px_rgba(232,134,12,0.5)] mx-auto mb-4 lg:hidden">
               S
             </div>
             <h1 className="text-2xl font-black tracking-tight text-white">Create your account</h1>
@@ -157,7 +157,7 @@ export default function SignupPage() {
                 type="submit"
                 disabled={isLoading}
                 className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl text-[15px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0 mt-2"
-                style={{ background: "linear-gradient(135deg, #8B5CF6, #5B21B6)", boxShadow: isLoading ? "none" : "0 8px 32px rgba(139,92,246,0.4)" }}>
+                style={{ background: "linear-gradient(135deg, #E8860C, #B45309)", boxShadow: isLoading ? "none" : "0 8px 32px rgba(232,134,12,0.4)" }}>
                 {isLoading ? (
                   <span className="flex items-center gap-2">
                     <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -172,7 +172,7 @@ export default function SignupPage() {
 
           <p className="text-center text-[13px] text-white/35 mt-6">
             Already have an account?{" "}
-            <Link href="/login" className="text-[#8B5CF6] hover:text-[#A78BFA] transition-colors font-medium">
+            <Link href="/login" className="text-[#E8860C] hover:text-[#FBBF24] transition-colors font-medium">
               Sign in →
             </Link>
           </p>

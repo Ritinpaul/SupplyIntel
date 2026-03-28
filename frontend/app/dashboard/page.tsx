@@ -9,6 +9,7 @@ import { PriceTrendChart } from "@/components/charts/PriceTrendChart"
 import { RiskDistributionChart } from "@/components/charts/RiskDistributionChart"
 import { AlertCard } from "@/components/domain/AlertCard"
 import { formatCompactNumber, cn } from "@/lib/utils"
+import { BarChart2, AlertTriangle, Shield, Briefcase, TrendingUp, Activity } from "lucide-react"
 
 export default function DashboardPage() {
   const { data: metrics, isLoading: isMetricsLoading, isError: isMetricsError } = useQuery<DashboardMetrics>({
@@ -30,79 +31,106 @@ export default function DashboardPage() {
   })
 
   return (
-    <div className="space-y-10 animate-fade-in relative z-10">
-      <div className="flex items-center justify-between mb-2">
+    <div className="space-y-8 animate-fade-in relative z-10">
+      {/* ─── Header ────────────────────────────────── */}
+      <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-[32px] font-bold tracking-tight text-white drop-shadow-[0_2px_15px_rgba(255,255,255,0.1)]">Intelligence Engine</h1>
-          <p className="text-[15px] font-medium text-text-secondary mt-1 tracking-wide">Autonomous telemetry & procurement execution.</p>
+          <h1 className="text-[28px] font-extrabold tracking-tight text-white">Intelligence Engine</h1>
+          <p className="text-[14px] font-medium text-white/40 mt-0.5">Autonomous telemetry & procurement execution.</p>
         </div>
-        <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-[#6EE7B7] bg-success/[0.08] px-3 py-1.5 rounded-full border border-success/20 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
-          <span className="w-1.5 h-1.5 rounded-full bg-success shadow-[0_0_8px_#10B981] animate-pulse-slow" />
+        <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#10B981] bg-[#10B981]/[0.08] px-4 py-2 rounded-full border border-[#10B981]/20">
+          <span className="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_8px_#10B981] animate-pulse" />
           Sync Active
         </div>
       </div>
 
+      {/* ─── Error State ───────────────────────────── */}
       {isMetricsError ? (
-        <div className="bg-danger/10 border border-danger/20 rounded-xl p-6 text-center shadow-sm">
-          <p className="text-danger font-medium mb-1 flex items-center justify-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-danger animate-pulse" />
+        <div className="bg-[#F43F5E]/10 border border-[#F43F5E]/20 rounded-2xl p-6 text-center">
+          <p className="text-[#F43F5E] font-bold mb-1 flex items-center justify-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#F43F5E] animate-pulse" />
             Backend API is unreachable
           </p>
-          <p className="text-[13px] text-text-tertiary">
+          <p className="text-[13px] text-white/40">
             Start the FastAPI server on port 8000 or enable mocks in .env.local
           </p>
         </div>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <MetricCard title="Monitored Entities" value={metrics?.total_monitors ?? "-"} loading={isMetricsLoading} />
-          <MetricCard title="Active Anomalies" value={metrics?.active_alerts ?? "-"} loading={isMetricsLoading} trend="+3 from baseline" />
-          <MetricCard 
-            title="Critical Risks" 
-            value={metrics?.critical_alerts ?? "-"} 
-            loading={isMetricsLoading} 
-            glowColor="rgba(244,63,94,0.15)"
-            className="ring-danger/30 shadow-[0_4px_24px_rgba(244,63,94,0.15)] bg-gradient-to-br from-danger/[0.08] to-transparent"
-          />
-          <MetricCard title="Execution Queue" value={metrics?.pending_executions ?? "-"} loading={isMetricsLoading} />
-        </div>
+        <>
+          {/* ─── Metric Cards ────────────────────────── */}
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <MetricCard
+              title="Monitored Entities"
+              value={metrics?.total_monitors ?? "-"}
+              loading={isMetricsLoading}
+              icon={BarChart2}
+              accentColor="#E8860C"
+            />
+            <MetricCard
+              title="Active Anomalies"
+              value={metrics?.active_alerts ?? "-"}
+              loading={isMetricsLoading}
+              trend="+3 from baseline"
+              icon={AlertTriangle}
+              accentColor="#F59E0B"
+            />
+            <MetricCard
+              title="Critical Risks"
+              value={metrics?.critical_alerts ?? "-"}
+              loading={isMetricsLoading}
+              icon={Shield}
+              accentColor="#F43F5E"
+              isDanger
+            />
+            <MetricCard
+              title="Execution Queue"
+              value={metrics?.pending_executions ?? "-"}
+              loading={isMetricsLoading}
+              icon={Briefcase}
+              accentColor="#10B981"
+            />
+          </div>
+        </>
       )}
 
-      <div className="grid gap-6 md:grid-cols-7">
-        <Card className="col-span-4 h-[420px] flex flex-col pt-1">
-          <CardHeader className="pb-0" style={{ zIndex: 10 }}>
-            <div>
-              <CardTitle className="text-lg">Global Price vs Benchmarks</CardTitle>
-              <p className="text-[13px] text-text-tertiary mt-1 font-medium">Aggregated pricing trends across tracked materials (30D)</p>
-            </div>
-          </CardHeader>
-          <CardContent className="flex-1 min-h-0 pt-6 pl-0 pr-6 pb-2" style={{ zIndex: 5 }}>
+      {/* ─── Charts Row ─────────────────────────────── */}
+      <div className="grid gap-5 md:grid-cols-7">
+        <div className="col-span-4 rounded-[24px] p-6 min-h-[420px] flex flex-col border border-white/[0.06]"
+          style={{ background: "linear-gradient(135deg, rgba(232,134,12,0.04) 0%, rgba(255,255,255,0.015) 100%)" }}>
+          <div className="mb-4">
+            <h3 className="text-[17px] font-extrabold text-white mb-0.5">Global Price vs Benchmarks</h3>
+            <p className="text-[12px] text-white/30 font-medium">Aggregated pricing trends across tracked materials (30D)</p>
+          </div>
+          <div className="flex-1 min-h-0">
             <PriceTrendChart />
-          </CardContent>
-        </Card>
-        
-        <Card className="col-span-3 h-[420px] flex flex-col">
-          <CardHeader className="pb-0">
-            <CardTitle className="text-lg">Network Risk Distribution</CardTitle>
-            <p className="text-[13px] text-text-tertiary mt-1 font-medium">Supplier health mapping</p>
-          </CardHeader>
-          <CardContent className="flex-1 flex items-center justify-center pt-4">
+          </div>
+        </div>
+
+        <div className="col-span-3 rounded-[24px] p-6 min-h-[420px] flex flex-col border border-white/[0.06]"
+          style={{ background: "rgba(255,255,255,0.02)" }}>
+          <div className="mb-4">
+            <h3 className="text-[17px] font-extrabold text-white mb-0.5">Network Risk Distribution</h3>
+            <p className="text-[12px] text-white/30 font-medium">Supplier health mapping</p>
+          </div>
+          <div className="flex-1 flex items-center justify-center">
             <RiskDistributionChart />
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
 
-      <div className="space-y-5 pt-4">
-        <div className="flex items-center justify-between pb-2 border-b border-white/[0.05]">
-          <h2 className="text-lg font-bold tracking-tight text-white/90">Recent Triage</h2>
-          <a href="/alerts" className="text-[13px] text-primary hover:text-white font-semibold transition-colors uppercase tracking-wider">
-            View All &rarr;
+      {/* ─── Recent Triage ────────────────────────── */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+          <h2 className="text-[18px] font-extrabold text-white">Recent Triage</h2>
+          <a href="/alerts" className="text-[13px] text-[#E8860C] hover:text-white font-bold transition-colors uppercase tracking-wider flex items-center gap-1.5">
+            View All →
           </a>
         </div>
-        
+
         {isAlertsLoading ? (
           <div className="space-y-4">
-            <Skeleton className="h-32 w-full bg-white/[0.02] border border-white/[0.05]" />
-            <Skeleton className="h-32 w-full bg-white/[0.02] border border-white/[0.05]" />
+            <Skeleton className="h-28 w-full bg-white/[0.02] border border-white/[0.05] rounded-2xl" />
+            <Skeleton className="h-28 w-full bg-white/[0.02] border border-white/[0.05] rounded-2xl" />
           </div>
         ) : (
           <div className="space-y-0">
@@ -116,29 +144,51 @@ export default function DashboardPage() {
   )
 }
 
-function MetricCard({ title, value, detail, loading, trend, className, glowColor }: any) {
+function MetricCard({ title, value, detail, loading, trend, className, icon: Icon, accentColor, isDanger }: any) {
   return (
-    <Card className={cn("flex flex-col overflow-hidden group hover:-translate-y-1 transition-transform duration-300", className)} style={glowColor ? { boxShadow: `0 8px 32px ${glowColor}` } : {}}>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-[13px] font-bold text-text-tertiary uppercase tracking-widest">{title}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex-1 flex flex-col justify-end">
+    <div
+      className={cn(
+        "rounded-[20px] p-6 border border-white/[0.06] transition-all duration-300 hover:-translate-y-1 group overflow-hidden relative",
+        isDanger && "border-[#F43F5E]/20",
+        className
+      )}
+      style={{
+        background: isDanger
+          ? "linear-gradient(135deg, rgba(244,63,94,0.08) 0%, rgba(255,255,255,0.015) 100%)"
+          : "rgba(255,255,255,0.02)",
+        boxShadow: isDanger ? "0 8px 32px rgba(244,63,94,0.1)" : undefined,
+      }}
+    >
+      {/* Subtle hover glow */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{ background: `radial-gradient(circle at 50% 100%, ${accentColor}10 0%, transparent 70%)` }} />
+
+      <div className="relative">
+        <div className="flex items-center justify-between mb-4">
+          <span className="text-[11px] font-bold text-white/35 uppercase tracking-[0.15em]">{title}</span>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center"
+            style={{ background: `${accentColor}15` }}>
+            <Icon className="w-[18px] h-[18px]" style={{ color: accentColor }} />
+          </div>
+        </div>
+
         {loading ? (
-          <Skeleton className="h-10 w-24 bg-white/[0.05]" />
+          <Skeleton className="h-10 w-24 bg-white/[0.05] rounded-lg" />
         ) : (
-          <div className="text-[42px] font-bold tracking-tighter text-white drop-shadow-md leading-none mb-1">
+          <div className="text-[40px] font-extrabold tracking-tighter text-white leading-none mb-1">
             {typeof value === 'number' && title.includes('Spend') ? formatCompactNumber(value) : value}
           </div>
         )}
+
         <div className="min-h-[20px] mt-2">
           {(detail || trend) && (
-            <p className="text-[12px] font-semibold text-text-tertiary">
-              {trend && <span className="text-success drop-shadow-[0_0_5px_rgba(16,185,129,0.5)] mr-1.5">{trend}</span>}
+            <p className="text-[12px] font-semibold text-white/30">
+              {trend && <span className="text-[#10B981] mr-1.5">{trend}</span>}
               {detail}
             </p>
           )}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }

@@ -40,7 +40,7 @@ export function AlertCard({ alert }: { alert: Alert }) {
       <CardContent className="p-6 flex flex-col gap-4">
         <div className="flex justify-between items-start">
           <div className="flex items-center gap-4">
-            <div className={`p-2 rounded-xl backdrop-blur-md ${isCritical ? "bg-danger/20 text-[#FDA4AF] shadow-[0_0_15px_rgba(244,63,94,0.4)]" : isHigh ? "bg-warning/20 text-warning" : "bg-primary/20 text-[#C4B5FD] shadow-[0_0_15px_rgba(139,92,246,0.3)]"}`}>
+            <div className={`p-2 rounded-xl backdrop-blur-md ${isCritical ? "bg-danger/20 text-[#FDA4AF] shadow-[0_0_15px_rgba(244,63,94,0.4)]" : isHigh ? "bg-warning/20 text-warning" : "bg-primary/20 text-[#93C5FD] shadow-[0_0_15px_rgba(59,130,246,0.3)]"}`}>
               {isCritical && <AlertCircle className="w-5 h-5" />}
               {isHigh && !isCritical && <AlertTriangle className="w-5 h-5" />}
               {!isCritical && !isHigh && <Info className="w-5 h-5" />}

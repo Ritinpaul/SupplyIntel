@@ -30,10 +30,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#06060A] flex flex-col items-center justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-[#0D0907] flex flex-col items-center justify-center px-4 relative overflow-hidden">
       {/* Ambient background */}
       <div className="fixed inset-0 pointer-events-none -z-10">
-        <div style={{ position: "absolute", top: "-20%", right: "10%", width: "500px", height: "500px", background: "radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%)", borderRadius: "50%" }} />
+        <div style={{ position: "absolute", top: "-20%", right: "10%", width: "500px", height: "500px", background: "radial-gradient(circle, rgba(232,134,12,0.12) 0%, transparent 70%)", borderRadius: "50%" }} />
         <div style={{ position: "absolute", bottom: "10%", left: "-5%", width: "400px", height: "400px", background: "radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%)", borderRadius: "50%" }} />
       </div>
 
@@ -45,7 +45,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="flex flex-col items-center mb-10">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#4C1D95] flex items-center justify-center text-white font-black text-xl shadow-[0_0_30px_rgba(139,92,246,0.5)] mb-4">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E8860C] to-[#B45309] flex items-center justify-center text-white font-black text-xl shadow-[0_0_30px_rgba(232,134,12,0.5)] mb-4">
             S
           </div>
           <h1 className="text-2xl font-black tracking-tight text-white">Welcome back</h1>
@@ -66,7 +66,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3 text-[14px] text-white placeholder:text-white/25 focus:outline-none focus:ring-1 focus:ring-[#8B5CF6] focus:border-[#8B5CF6]/50 transition-all"
+                className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3 text-[14px] text-white placeholder:text-white/25 focus:outline-none focus:ring-1 focus:ring-[#E8860C] focus:border-[#E8860C]/50 transition-all"
               />
             </div>
 
@@ -81,7 +81,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3 pr-12 text-[14px] text-white placeholder:text-white/25 focus:outline-none focus:ring-1 focus:ring-[#8B5CF6] focus:border-[#8B5CF6]/50 transition-all"
+                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3 pr-12 text-[14px] text-white placeholder:text-white/25 focus:outline-none focus:ring-1 focus:ring-[#3B82F6] focus:border-[#3B82F6]/50 transition-all"
                 />
                 <button type="button" onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors">
@@ -102,7 +102,7 @@ export default function LoginPage() {
               type="submit"
               disabled={isLoading}
               className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl text-[15px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
-              style={{ background: "linear-gradient(135deg, #8B5CF6, #5B21B6)", boxShadow: isLoading ? "none" : "0 8px 32px rgba(139,92,246,0.4)" }}>
+              style={{ background: "linear-gradient(135deg, #E8860C, #B45309)", boxShadow: isLoading ? "none" : "0 8px 32px rgba(232,134,12,0.4)" }}>
               {isLoading ? (
                 <span className="flex items-center gap-2">
                   <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -124,7 +124,7 @@ export default function LoginPage() {
 
         <p className="text-center text-[13px] text-white/35 mt-6">
           Don&apos;t have an account?{" "}
-          <Link href="/signup" className="text-[#8B5CF6] hover:text-[#A78BFA] transition-colors font-medium">
+          <Link href="/signup" className="text-[#E8860C] hover:text-[#FBBF24] transition-colors font-medium">
             Sign up free →
           </Link>
         </p>
