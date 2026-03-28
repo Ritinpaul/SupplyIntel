@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "supplyintel"
+version = "0.1.0"
+description = "Autonomous supply chain intelligence & procurement execution agent"
+requires-python = ">=3.11"
+dependencies = [
+    # Web framework
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+
+    # Database
+    "motor>=3.5.0",        # Async MongoDB driver
+    "pymongo>=4.8.0",
+
+    # HTTP client (for TinyFish SSE streaming)
+    "httpx>=0.27.0",
+
+    # Data validation
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "python-dotenv>=1.0.0",
+
+    # Observability
+    "agentops>=0.3.0",
+
+    # Composio (Slack, tool integrations)
+    "composio-core>=0.5.0",
+
+    # Multi-agent framework
+    "pyautogen>=0.2.35",   # AG2 (AutoGen)
+
+    # LLM inference
+    "fireworks-ai>=0.14.0",
+    "openai>=1.43.0",      # OpenAI-compat interface
+    "google-generativeai>=0.8.0",  # Gemini Flash for intelligence service
+
+    # Workflow orchestration
+    "temporalio>=1.7.0",
+
+    # Voice alerts
+    "elevenlabs>=1.4.0",
+
+    # Billing
+    "stripe>=10.0.0",
+
+    # Log streaming
+    "axiom-py>=1.0.0",
+
+    # Utilities
+    "numpy>=1.26.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*"]
