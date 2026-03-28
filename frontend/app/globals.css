@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #06060A; /* Deeper indigo/black */
+  --color-foreground: #FFFFFF;
+  
+  --color-surface: rgba(255, 255, 255, 0.02); /* Very soft glassmorphism */
+  --color-surface-hover: rgba(255, 255, 255, 0.04);
+  --color-surface-active: rgba(255, 255, 255, 0.06);
+  --color-surface-border: rgba(255, 255, 255, 0.06); /* Low opacity */
+
+  --color-primary: #8B5CF6; /* Neon Purple */
+  --color-primary-hover: #7C3AED;
+  --color-primary-alpha: rgba(139, 92, 246, 0.2);
+
+  --color-danger: #F43F5E; /* Modern Rose/Red */
+  --color-danger-hover: #E11D48;
+  --color-danger-alpha: rgba(244, 63, 94, 0.15);
+
+  --color-warning: #F59E0B; /* Amber */
+  --color-warning-hover: #D97706;
+  --color-warning-alpha: rgba(245, 158, 11, 0.15);
+
+  --color-success: #10B981; /* Neon Emerald */
+  --color-success-hover: #059669;
+  --color-success-alpha: rgba(16, 185, 129, 0.15);
+
+  --color-text-primary: rgba(255, 255, 255, 1);
+  --color-text-secondary: rgba(255, 255, 255, 0.7);
+  --color-text-tertiary: rgba(255, 255, 255, 0.4);
+
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+  --animate-pulse-slow: pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes pulseSlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+  }
+}
+
+:root {
+  --background: #06060A; /* Deeper indigo/black base */
+  --foreground: #FFFFFF;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  /* Deep indigo gradient background */
+  background-image: 
+    linear-gradient(to bottom, #06060A, #030305);
+}
+
+/* Very subtle noise texture that blends with background */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+/* Base custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

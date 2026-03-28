@@ -80,3 +80,4 @@ scripts/verify_phase2.sh
 # ──────────────────────────────
 *.zip
 *.tar.gz
+scripts
