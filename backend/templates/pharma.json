@@ -1,0 +1,42 @@
+[
+  {
+    "name": "FDA Drug Shortages Database",
+    "supplier_url": "https://www.accessdata.fda.gov/scripts/drugshortages/",
+    "crawl_instructions": "Look for newly added or unresolved drug shortages, especially for essential generic drugs and antibiotics.",
+    "category": "regulatory",
+    "tags": ["fda", "shortage", "generics"],
+    "interval_minutes": 360
+  },
+  {
+    "name": "Pfizer CentreOne API Sourcing",
+    "supplier_url": "https://www.pfizercentreone.com/api",
+    "crawl_instructions": "Monitor for active pharmaceutical ingredient (API) manufacturing updates, supply bottlenecks, or capacity constraints.",
+    "category": "materials",
+    "tags": ["pfizer", "api", "sourcing"],
+    "interval_minutes": 1440
+  },
+  {
+    "name": "Teva API Supply Alerts",
+    "supplier_url": "https://www.tevapharm.com/our-products/teva-api/",
+    "crawl_instructions": "Extract any notifications regarding raw material shortages or supply chain disruptions for Teva APIs.",
+    "category": "materials",
+    "tags": ["teva", "api", "disruptions"],
+    "interval_minutes": 720
+  },
+  {
+    "name": "EMA Medicine Shortage Catalog",
+    "supplier_url": "https://www.ema.europa.eu/en/human-regulatory/post-authorisation/availability-medicines",
+    "crawl_instructions": "Identify European medicine shortages, supply issues, or critical medicine declarations.",
+    "category": "regulatory",
+    "tags": ["ema", "europe", "shortage"],
+    "interval_minutes": 360
+  },
+  {
+    "name": "Thermo Fisher Biopharma Manufacturing",
+    "supplier_url": "https://www.thermofisher.com/us/en/home/clinical/bioproduction.html",
+    "crawl_instructions": "Detect new announcements regarding biomanufacturing capacity limits, scale-out delays, or single-use systems (SUS) lead times.",
+    "category": "equipment",
+    "tags": ["thermo-fisher", "biopharma", "capacity", "sus"],
+    "interval_minutes": 1440
+  }
+]

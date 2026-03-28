@@ -1,0 +1,42 @@
+[
+  {
+    "name": "TSMC 3nm Node Status",
+    "supplier_url": "https://pr.tsmc.com/english",
+    "crawl_instructions": "Extract any recent press releases or updates regarding the 3nm (N3) node production capacity, delays, or pricing changes.",
+    "category": "semiconductor",
+    "tags": ["tsmc", "foundry", "3nm", "critical-node"],
+    "interval_minutes": 1440
+  },
+  {
+    "name": "Samsung DRAM Pricing",
+    "supplier_url": "https://semiconductor.samsung.com/dram/",
+    "crawl_instructions": "Detect and extract any announcements or changes related to DDR5 DRAM module pricing, availability, or production cuts.",
+    "category": "memory",
+    "tags": ["samsung", "dram", "memory", "pricing"],
+    "interval_minutes": 360
+  },
+  {
+    "name": "Micron NAND Flash Availability",
+    "supplier_url": "https://www.micron.com/products/nand-flash",
+    "crawl_instructions": "Monitor the product availability and lead times for high-density NAND flash memory products. Note any EOL (End of Life) notifications.",
+    "category": "storage",
+    "tags": ["micron", "nand", "storage", "supply"],
+    "interval_minutes": 360
+  },
+  {
+    "name": "ASML EUV Tool Shipments",
+    "supplier_url": "https://www.asml.com/en/news",
+    "crawl_instructions": "Identify any news or reports concerning Extreme Ultraviolet (EUV) lithography systems shipment delays or order backlogs.",
+    "category": "equipment",
+    "tags": ["asml", "equipment", "lithography"],
+    "interval_minutes": 1440
+  },
+  {
+    "name": "Intel Foundry Services Expansion",
+    "supplier_url": "https://www.intel.com/content/www/us/en/foundry/intel-foundry.html",
+    "crawl_instructions": "Extract new factory build-out dates, delays, and capacity expansion details for Intel Foundry Services.",
+    "category": "semiconductor",
+    "tags": ["intel", "foundry", "capacity"],
+    "interval_minutes": 1440
+  }
+]

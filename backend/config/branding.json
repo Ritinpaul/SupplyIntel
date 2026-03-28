@@ -1,0 +1,11 @@
+{
+  "company_name": "SupplyIntel Default",
+  "logo_url": "https://supplyintel.example.com/logo.png",
+  "primary_color": "#0F172A",
+  "secondary_color": "#3B82F6",
+  "support_email": "support@supplyintel.example.com",
+  "features": {
+    "enable_custom_alerts": true,
+    "enable_pdf_export": true
+  }
+}

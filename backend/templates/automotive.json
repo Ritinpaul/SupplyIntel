@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Nucor Steel Prices",
+    "supplier_url": "https://nucor.com/sheet",
+    "crawl_instructions": "Monitor the Nucor base price index for hot-rolled, cold-rolled, and galvanized steel products. Report any price hikes.",
+    "category": "materials",
+    "tags": ["steel", "nucor", "hot-rolled"],
+    "interval_minutes": 720
+  },
+  {
+    "name": "Alcoa Aluminum Premiums",
+    "supplier_url": "https://www.alcoa.com/global/en/investors/presentations",
+    "crawl_instructions": "Extract Midwest aluminum premium changes or alumina spot market pricing indicators.",
+    "category": "materials",
+    "tags": ["aluminum", "alcoa", "premiums"],
+    "interval_minutes": 1440
+  },
+  {
+    "name": "Renesas Automotive MCU Supply",
+    "supplier_url": "https://www.renesas.com/en/products/microcontrollers-microprocessors",
+    "crawl_instructions": "Monitor for updates regarding semiconductor supply shortages or product discontinuations for automotive-grade MCUs.",
+    "category": "semiconductor",
+    "tags": ["renesas", "mcu", "automotive", "chips"],
+    "interval_minutes": 360
+  },
+  {
+    "name": "Infineon Power Semiconductors",
+    "supplier_url": "https://www.infineon.com/cms/en/product/power/",
+    "crawl_instructions": "Detect new product alerts, long lead-time warnings, or allocation status changes for IGBTs and SiC (Silicon Carbide) devices.",
+    "category": "semiconductor",
+    "tags": ["infineon", "power", "igbt", "sic", "chips"],
+    "interval_minutes": 720
+  },
+  {
+    "name": "Bosch Sensor Shortages",
+    "supplier_url": "https://www.bosch-sensortec.com/products/",
+    "crawl_instructions": "Extract any supply constraints or lead time extensions for automotive MEMS and IMU sensors.",
+    "category": "sensors",
+    "tags": ["bosch", "sensors", "mems", "imu"],
+    "interval_minutes": 1440
+  }
+]
